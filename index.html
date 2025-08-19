@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق آداب وفلسفة</title>
+    <!-- تضمين مكتبة Tailwind CSS من CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* الخط المستخدم في التصميم */
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f3f4f6;
+            direction: rtl;
+        }
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+        .card {
+            background-color: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .subject-icon {
+            transition: transform 0.2s ease-in-out;
+        }
+        .subject-icon:hover {
+            transform: scale(1.05);
+        }
+        /* لتخصيص scrollbar */
+        .content-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+        .content-scroll::-webkit-scrollbar-thumb {
+            background-color: #d1d5db;
+            border-radius: 4px;
+        }
+        .content-scroll::-webkit-scrollbar-track {
+            background-color: #f3f4f6;
+        }
+        .button-icon {
+            display: inline-block;
+            vertical-align: middle;
+            margin-inline-end: 8px;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- شاشة التحميل -->
+    <div id="loadingScreen" class="fixed inset-0 bg-indigo-600 flex flex-col items-center justify-center text-white transition-opacity duration-500 z-50">
+        <div class="animate-spin rounded-full h-24 w-24 border-t-2 border-b-2 border-white"></div>
+        <p class="mt-4 text-xl font-bold">جاري تحميل التطبيق...</p>
+    </div>
+
+    <!-- الشاشة الرئيسية -->
+    <div id="mainScreen" class="container hidden">
+        <h1 class="text-4xl font-bold text-gray-800 text-center mb-10">تطبيق آداب وفلسفة</h1>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-6 w-full max-w-2xl">
+            <!-- أيقونات المواد -->
+            <button class="flex flex-col items-center p-6 bg-white rounded-3xl shadow-lg subject-icon" onclick="showSubject('فلسفة')">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-indigo-500 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"></path>
+                    <path d="M12 14v-4h4"></path>
+                    <path d="M12 14l-4-4"></path>
+                </svg>
+                <span class="text-lg font-semibold text-gray-700">فلسفة</span>
+            </button>
+            <button class="flex flex-col items-center p-6 bg-white rounded-3xl shadow-lg subject-icon" onclick="showSubject('تاريخ')">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-green-500 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+                </svg>
+                <span class="text-lg font-semibold text-gray-700">تاريخ</span>
+            </button>
+            <button class="flex flex-col items-center p-6 bg-white rounded-3xl shadow-lg subject-icon" onclick="showSubject('جغرافيا')">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-yellow-500 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 2a10 10 0 0 0 0 20"></path>
+                    <path d="M2 12a10 10 0 0 0 20 0"></path>
+                    <path d="M12 2.5a10 10 0 0 1 0 19"></path>
+                    <path d="M2.5 12a10 10 0 0 1 19 0"></path>
+                </svg>
+                <span class="text-lg font-semibold text-gray-700">جغرافيا</span>
+            </button>
+            <button class="flex flex-col items-center p-6 bg-white rounded-3xl shadow-lg subject-icon" onclick="showSubject('لغة_عربية')">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-red-500 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M13.5 14h.5a3.5 3.5 0 1 0 0-7H13"></path>
+                    <path d="M19 12h-1"></path>
+                    <path d="M16 12h-1"></path>
+                    <path d="M12 12h-1"></path>
+                    <path d="M8 12h-1"></path>
+                    <path d="M5 12h-1"></path>
+                    <path d="M19 12a7 7 0 0 0-7-7h-2"></path>
+                    <path d="M5 12a7 7 0 0 0 7 7h2"></path>
+                </svg>
+                <span class="text-lg font-semibold text-gray-700">لغة عربية</span>
+            </button>
+            <button class="flex flex-col items-center p-6 bg-white rounded-3xl shadow-lg subject-icon" onclick="showSubject('لغة_أجنبية')">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-blue-500 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21L12 16H3V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-4z"></path>
+                    <path d="M8 15v-5"></path>
+                    <path d="M12 15v-5"></path>
+                    <path d="M16 15v-5"></path>
+                    <path d="M8 10h8"></path>
+                </svg>
+                <span class="text-lg font-semibold text-gray-700">لغة أجنبية (انجليزية)</span>
+            </button>
+            <button class="flex flex-col items-center p-6 bg-white rounded-3xl shadow-lg subject-icon" onclick="showSubject('شريعة_إسلامية')">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-purple-500 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20v2.5a2.5 2.5 0 0 1-2.5 2.5H6.5A2.5 2.5 0 0 1 4 19.5z"></path>
+                    <path d="M20 17H6.5a2.5 2.5 0 0 1 0-5H20v5z"></path>
+                    <path d="M20 12H6.5a2.5 2.5 0 0 1 0-5H20v5z"></path>
+                    <path d="M4 7H20"></path>
+                </svg>
+                <span class="text-lg font-semibold text-gray-700">شريعة إسلامية</span>
+            </button>
+            <button class="flex flex-col items-center p-6 bg-white rounded-3xl shadow-lg subject-icon" onclick="showSubject('لغة_فرنسية')">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-orange-500 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path>
+                </svg>
+                <span class="text-lg font-semibold text-gray-700">لغة فرنسية</span>
+            </button>
+            <button class="flex flex-col items-center p-6 bg-white rounded-3xl shadow-lg subject-icon" onclick="showSubject('رياضيات')">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-cyan-500 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 5v14"></path>
+                    <path d="M5 12h14"></path>
+                </svg>
+                <span class="text-lg font-semibold text-gray-700">رياضيات</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- شاشة خيارات المادة -->
+    <div id="subjectOptionsScreen" class="container hidden">
+        <div class="w-full max-w-2xl">
+            <div class="flex items-center justify-between mb-6">
+                <button class="text-gray-600 hover:text-gray-900 transition-colors" onclick="showMainScreen()">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </button>
+                <h2 id="subjectOptionsTitle" class="text-3xl font-bold text-center text-gray-800 flex-grow"></h2>
+                <div class="w-8"></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <button class="flex items-center justify-center p-6 bg-white rounded-3xl shadow-lg transition-transform hover:scale-105" onclick="showContent('lessons')">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-blue-500 button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span class="text-lg font-semibold text-gray-700">دروس المادة</span>
+                </button>
+                <button class="flex items-center justify-center p-6 bg-white rounded-3xl shadow-lg transition-transform hover:scale-105" onclick="showContent('applications')">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-red-500 button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="12" y1="8" x2="12" y2="16"></line>
+                        <line x1="8" y1="12" x2="16" y2="12"></line>
+                    </svg>
+                    <span class="text-lg font-semibold text-gray-700">تطبيقات وتمارين</span>
+                </button>
+            </div>
+            <button class="flex items-center justify-center w-full mt-4 p-6 bg-white rounded-3xl shadow-lg transition-transform hover:scale-105" onclick="contactTeacher()">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-green-500 button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-2.9A8.5 8.5 0 0 1 6.5 4.7 8.38 8.38 0 0 1 10.2 3a8.5 8.5 0 0 1 10.3 8.5z"></path>
+                </svg>
+                <span class="text-lg font-semibold text-gray-700">التواصل مع أستاذ المادة</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- شاشة المحتوى للدروس والتطبيقات -->
+    <div id="contentScreen" class="container hidden">
+        <div class="w-full max-w-2xl">
+            <div class="flex items-center justify-between mb-6">
+                <button class="text-gray-600 hover:text-gray-900 transition-colors" onclick="showSubjectOptions()">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </button>
+                <h2 id="contentTitle" class="text-3xl font-bold text-center text-gray-800 flex-grow"></h2>
+                <div class="w-8"></div>
+            </div>
+            <div id="content" class="card p-6 content-scroll h-[60vh] overflow-y-auto">
+                <!-- المحتوى سيتم إضافته هنا بواسطة JavaScript -->
+            </div>
+            <button class="w-full mt-4 p-4 bg-indigo-500 text-white font-bold rounded-xl shadow-lg hover:bg-indigo-600 transition-colors" onclick="addDocument()">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                إضافة ملف
+            </button>
+            <!-- حقل إدخال الملفات المخفي -->
+            <input type="file" id="fileInput" class="hidden">
+        </div>
+    </div>
+
+    <!-- كود JavaScript -->
+    <script>
+        // كائنات تحتوي على محتوى كل مادة
+        const subjectsContent = {
+            'فلسفة': {
+                title: 'الفلسفة',
+                lessons: '<p class="text-gray-700 text-lg leading-relaxed">هنا محتوى دروس الفلسفة.</p>',
+                applications: '<p class="text-gray-700 text-lg leading-relaxed">هنا محتوى تطبيقات الفلسفة.</p>'
+            },
+            'تاريخ': {
+                title: 'التاريخ',
+                lessons: '<p class="text-gray-700 text-lg leading-relaxed">هنا محتوى دروس التاريخ.</p>',
+                applications: '<p class="text-gray-700 text-lg leading-relaxed">هنا محتوى تطبيقات التاريخ.</p>'
+            },
+            'جغرافيا': {
+                title: 'الجغرافيا',
+                lessons: '<p class="text-gray-700 text-lg leading-relaxed">هنا محتوى دروس الجغرافيا.</p>',
+                applications: '<p class="text-gray-700 text-lg leading-relaxed">هنا محتوى تطبيقات الجغرافيا.</p>'
+            },
+            'لغة_عربية': {
+                title: 'اللغة العربية',
+                lessons: '<p class="text-gray-700 text-lg leading-relaxed">هنا محتوى دروس اللغة العربية.</p>',
+                applications: '<p class="text-gray-700 text-lg leading-relaxed">هنا محتوى تطبيقات اللغة العربية.</p>'
+            },
+            'لغة_أجنبية': {
+                title: 'لغة أجنبية (انجليزية)',
+                lessons: '<p class="text-gray-700 text-lg leading-relaxed">هنا محتوى دروس اللغة الإنجليزية.</p>',
+                applications: '<p class="text-gray-700 text-lg leading-relaxed">هنا محتوى تطبيقات اللغة الإنجليزية.</p>'
+            },
+            'شريعة_إسلامية': {
+                title: 'الشريعة الإسلامية',
+                lessons: '<p class="text-gray-700 text-lg leading-relaxed">هنا محتوى دروس الشريعة الإسلامية.</p>',
+                applications: '<p class="text-gray-700 text-lg leading-relaxed">هنا محتوى تطبيقات الشريعة الإسلامية.</p>'
+            },
+            'لغة_فرنسية': {
+                title: 'لغة فرنسية',
+                lessons: '<p class="text-gray-700 text-lg leading-relaxed">هنا محتوى دروس اللغة الفرنسية.</p>',
+                applications: '<p class="text-gray-700 text-lg leading-relaxed">هنا محتوى تطبيقات اللغة الفرنسية.</p>'
+            },
+            'رياضيات': {
+                title: 'الرياضيات',
+                lessons: '<p class="text-gray-700 text-lg leading-relaxed">هنا محتوى دروس الرياضيات.</p>',
+                applications: '<p class="text-gray-700 text-lg leading-relaxed">هنا محتوى تطبيقات الرياضيات.</p>'
+            }
+        };
+
+        // متغيرات للوصول إلى عناصر الشاشة
+        const mainScreen = document.getElementById('mainScreen');
+        const subjectOptionsScreen = document.getElementById('subjectOptionsScreen');
+        const contentScreen = document.getElementById('contentScreen');
+        const subjectOptionsTitle = document.getElementById('subjectOptionsTitle');
+        const contentTitle = document.getElementById('contentTitle');
+        const contentDiv = document.getElementById('content');
+        const loadingScreen = document.getElementById('loadingScreen');
+        const fileInput = document.getElementById('fileInput');
+
+        let currentSubjectId = null;
+        let currentContentType = null;
+
+        // وظيفة لعرض شاشة خيارات المادة
+        function showSubject(subjectId) {
+            currentSubjectId = subjectId;
+            subjectOptionsTitle.textContent = subjectsContent[subjectId].title;
+            mainScreen.classList.add('hidden');
+            contentScreen.classList.add('hidden');
+            subjectOptionsScreen.classList.remove('hidden');
+        }
+
+        // وظيفة لعرض شاشة المحتوى (دروس أو تطبيقات)
+        function showContent(contentType) {
+            currentContentType = contentType;
+            const subject = subjectsContent[currentSubjectId];
+            contentTitle.textContent = `${subject.title} - ${contentType === 'lessons' ? 'الدروس' : 'التطبيقات'}`;
+            contentDiv.innerHTML = subject[contentType];
+            subjectOptionsScreen.classList.add('hidden');
+            contentScreen.classList.remove('hidden');
+        }
+
+        // وظيفة للعودة إلى شاشة خيارات المادة
+        function showSubjectOptions() {
+            contentScreen.classList.add('hidden');
+            subjectOptionsScreen.classList.remove('hidden');
+        }
+
+        // وظيفة للعودة إلى الشاشة الرئيسية
+        function showMainScreen() {
+            subjectOptionsScreen.classList.add('hidden');
+            contentScreen.classList.add('hidden');
+            mainScreen.classList.remove('hidden');
+        }
+
+        // وظيفة لطلب إضافة مستند
+        function addDocument() {
+            // يشغل حقل إدخال الملفات المخفي
+            fileInput.click();
+            // يمكن إضافة معالجة للملفات هنا بعد اختيارها
+            fileInput.onchange = (e) => {
+                const files = e.target.files;
+                if (files.length > 0) {
+                    console.log(`تم اختيار ملف: ${files[0].name}`);
+                    alert(`تم اختيار الملف: ${files[0].name}.\n\nملاحظة: هذه ميزة تجريبية، ويمكنك استخدامها لإضافة محتوى للمادة حالياً.`);
+                }
+            };
+        }
+
+        // وظيفة للتواصل مع الأستاذ
+        function contactTeacher() {
+            alert("هذه الميزة غير مفعلة حالياً. يمكنك استخدامها لاحقاً للتواصل مع أستاذ المادة.");
+        }
+
+        // تسجيل Service Worker للعمل دون إنترنت
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js').then(registration => {
+                    console.log('Service Worker registered successfully:', registration);
+                    // إخفاء شاشة التحميل بعد التسجيل
+                    setTimeout(() => {
+                        loadingScreen.style.opacity = '0';
+                        loadingScreen.addEventListener('transitionend', () => {
+                            loadingScreen.classList.add('hidden');
+                            mainScreen.classList.remove('hidden');
+                        });
+                    }, 2000); // تأخير وهمي للتحميل
+                }).catch(error => {
+                    console.error('Service Worker registration failed:', error);
+                    // في حالة الفشل، عرض الشاشة الرئيسية مباشرة
+                    loadingScreen.classList.add('hidden');
+                    mainScreen.classList.remove('hidden');
+                });
+            });
+        } else {
+            // إذا كان المتصفح لا يدعم Service Worker، عرض الشاشة الرئيسية مباشرة
+            console.log('Service Worker is not supported in this browser.');
+            document.addEventListener('DOMContentLoaded', () => {
+                loadingScreen.classList.add('hidden');
+                mainScreen.classList.remove('hidden');
+            });
+        }
+    </script>
+</body>
+</html>
